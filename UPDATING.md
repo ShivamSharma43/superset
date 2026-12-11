@@ -24,6 +24,12 @@ assists people when migrating to a new version.
 
 ## Next
 
+- Ocient time grains (second through year) now use `DATE_TRUNC` instead of
+  `ROUND`. `ROUND` moved values in the later part of a period into the next
+  bucket (for example, `10:45` landed in the `11:00` hour), so charts grouped by
+  a time grain on Ocient now put rows in the period they fall in and may show
+  different totals per bucket.
+
 - `PUT /api/v1/chart/<id>` now rejects (422) a `query_context` whose
   `datasource` does not match the chart's datasource, or the datasource the same
   request sets via `datasource_id`/`datasource_type`. This check already applied
